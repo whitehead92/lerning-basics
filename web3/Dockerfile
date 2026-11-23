@@ -8,5 +8,5 @@ COPY ./requirements.txt /fastapi/requirements.txt
 RUN pip install --no-cache-dir --upgrade -r /fastapi/requirements.txt
 COPY ./app /fastapi/app
 
-EXPOSE 8082
-CMD ["fastapi", "run", "app/main.py", "--port", "8082", "--root-path", "/api"]
+EXPOSE 8000
+CMD ["fastapi", "run", "app/main.py", "--root-path", "/api"]

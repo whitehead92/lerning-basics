@@ -1,41 +1,33 @@
 services:
-  server:
-    build: web2
-    networks:
-      - localdocker
-  nginx:
+  static:
     build: web
-    networks:
-      - localdocker
-  web3_static:
+
+  python:
+    build: web2
+
+  fastapi_static:
     build:
       context: web3
       target: stat
-    networks:
-      - localdocker
-  web3_app:
+      
+  fastapi_app:
     build:
       context: web3
       target: app
-    networks:
-      - localdocker
+      
   proxy_nginx:
     build: proxy
     ports:
       - "80:80"
     environment:
-      web_1: "nginx:80"
-      web_2: "server:8080"
-      web_3: "web3_static:80"
-      web_4: "web3_app:8082"
+      static: "static:80"
+      python: "python:8080"
+      fastapi_static: "fastapi_static:80"
+      fastapi_app: "fastapi_app:8000"
     depends_on:
-      - nginx
-      - server
-      - web3_static
-      - web3_app
+      - static
+      - python
+      - fastapi_static
+      - fastapi_app
     restart: unless-stopped
-    networks:
-      - localdocker
-networks:
-  localdocker:
-    driver: bridge
+    
