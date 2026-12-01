@@ -2,14 +2,13 @@ ssl_protocols TLSv1.2 TLSv1.3;
 
 server {
     listen 80;
-    server_name static.learn.edu python.learn.edu fastapi.learn.edu;
-    return 301 http://$host$request_uri;
+    return 301 https://$host$request_uri;
 }
 server {
     listen 443 ssl;
     server_name static.learn.edu;
-    ssl_certificate /etc/nginx/cert/static_certificate.crt;
-    ssl_certificate_key /etc/nginx/cert/static_certificate.pem;
+    ssl_certificate /etc/nginx/cert/static_CA.crt;
+    ssl_certificate_key /etc/nginx/cert/static_CA.pem;
 
     location / {
         proxy_pass http://${static};
@@ -20,8 +19,8 @@ server {
 server {
     listen 443 ssl;
     server_name python.learn.edu;
-    ssl_certificate /etc/nginx/cert/python_certificate.crt;
-    ssl_certificate_key /etc/nginx/cert/python_certificate.pem;
+    ssl_certificate /etc/nginx/cert/python_CA.crt;
+    ssl_certificate_key /etc/nginx/cert/python_CA.pem;
 
     location / {
         proxy_pass http://${python};
@@ -32,8 +31,8 @@ server {
 server {
     listen 443 ssl;
     server_name fastapi.learn.edu;
-    ssl_certificate /etc/nginx/cert/fastapi_certificate.crt;
-    ssl_certificate_key /etc/nginx/cert/fastapi_certificate.pem;
+    ssl_certificate /etc/nginx/cert/fastapi_CA.crt;
+    ssl_certificate_key /etc/nginx/cert/fastapi_CA.pem;
 
     location /api/ {
         proxy_pass http://${fastapi_app}/;
