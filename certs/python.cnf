@@ -1,0 +1,3 @@
+subjectAltName=DNS:python.learn.edu
+basicConstraints=critical,CA:FALSE
+extendedKeyUsage=serverAuth
